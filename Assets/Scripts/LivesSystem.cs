@@ -11,6 +11,10 @@ public class LivesSystem
 
     public void LoseLife()
     {
-        Lives--;
+        if (Lives > 0)
+        {
+            Lives--;
+        }
+        
     }
 }
