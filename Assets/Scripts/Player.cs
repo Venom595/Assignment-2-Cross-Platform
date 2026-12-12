@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
     public float speed = 5f;
+    public TMP_Text messageText;
 
     private ScoreManager score = new ScoreManager();
     private GameStateManager state = new GameStateManager(3);
@@ -13,6 +16,10 @@ public class Player : MonoBehaviour
     {
         if (gameOver)
         {
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
             return;
         }
 
@@ -37,7 +44,7 @@ public class Player : MonoBehaviour
 
             if (state.IsWon)
             {
-                Debug.Log("You Win!");
+                messageText.text = "You Win \nPress R To Restart";
                 gameOver = true;
             }
         }
@@ -48,7 +55,7 @@ public class Player : MonoBehaviour
 
             if (lives.Lives == 0)
             {
-                Debug.Log("Game Over!");
+                messageText.text = "Game Over \nPress R To Restart";
                 gameOver = true;
             }
         }
