@@ -26,6 +26,13 @@ public class Player : MonoBehaviour
         float x = Input.GetAxisRaw("Horizontal");
         float y = Input.GetAxisRaw("Vertical");
         transform.Translate(new Vector3(x, y, 0) * speed * Time.deltaTime);
+
+        if (Input.GetMouseButton(0))
+        {
+            Vector3 target = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            target.z = 0;
+            transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -44,7 +51,7 @@ public class Player : MonoBehaviour
 
             if (state.IsWon)
             {
-                messageText.text = "You Win \nPress R To Restart";
+                messageText.text = "You Win \nPress R Or Tap The Screen To Restart";
                 gameOver = true;
             }
         }
@@ -55,7 +62,7 @@ public class Player : MonoBehaviour
 
             if (lives.Lives == 0)
             {
-                messageText.text = "Game Over \nPress R To Restart";
+                messageText.text = "Game Over \nPress R OR Tap The Screen To Restart";
                 gameOver = true;
             }
         }
